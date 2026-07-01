@@ -18,7 +18,7 @@
 
 - [x] DR-001：MVP 架构与技术栈决策（含认证方式、管理员授权边界、数据模型、存储与 RLS 策略、部署方式）。
 - [x] 规约包 `data-model`（dev/test）：`courses` 表、`videos` 存储桶与 RLS 策略。
-- [ ] 规约包 `auth`（user/dev/test）：邮箱 + 密码的注册、登录、登出、会话保持。
+- [x] 规约包 `auth`（user/dev/test）：邮箱 + 密码的注册、登录、登出、会话保持。
 - [ ] 规约包 `course-catalog`（user/dev/test）：已发布课程的列表与详情。
 - [ ] 规约包 `video-watch`（user/dev/test）：登录后观看视频、未登录跳转登录。
 - [ ] 规约包 `course-admin`（user/dev/test）：管理员上传视频并创建/发布课程，非管理员被拒。
@@ -44,7 +44,7 @@
    - RLS 与访问控制：匿名/登录用户仅可读“已发布”课程元数据；`videos` 桶为私有，视频仅通过发放给已登录用户的短时签名 URL（或鉴权代理路由）播放，匿名不可直接获取对象；写操作按 Task 1 选定的管理员边界授权。
    - 撰写 `data-model`（dev/test）并更新 `map.md`。
 
-3. **邮箱用户系统**
+3. **邮箱用户系统** ✅
    - 认证方式：邮箱 + 密码（Supabase Auth；不含第三方/手机/magic link）；邮箱确认策略由 DR-001 决定，MVP 默认关闭以简化闭环。
    - 实现注册、登录、登出与会话保持。
    - 撰写 `auth`（user/dev/test）并更新 `map.md`。
