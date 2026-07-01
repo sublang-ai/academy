@@ -31,6 +31,7 @@ meta.md     规约的规约
 | ID | 文件 | 摘要 |
 | --- | --- | --- |
 | DR-000 | [000-spec-structure-format.md](decisions/000-spec-structure-format.md) | 规约结构、格式和命名约定 |
+| DR-001 | [001-mvp-architecture.md](decisions/001-mvp-architecture.md) | MVP 架构与技术栈：Next.js + Supabase + Vercel，认证与管理员授权边界 |
 
 ## 迭代
 

@@ -16,7 +16,7 @@
 
 ## 交付项
 
-- [ ] DR-001：MVP 架构与技术栈决策（含认证方式、管理员授权边界、数据模型、存储与 RLS 策略、部署方式）。
+- [x] DR-001：MVP 架构与技术栈决策（含认证方式、管理员授权边界、数据模型、存储与 RLS 策略、部署方式）。
 - [ ] 规约包 `data-model`（dev/test）：`courses` 表、`videos` 存储桶与 RLS 策略。
 - [ ] 规约包 `auth`（user/dev/test）：邮箱 + 密码的注册、登录、登出、会话保持。
 - [ ] 规约包 `course-catalog`（user/dev/test）：已发布课程的列表与详情。
@@ -32,7 +32,7 @@
 每个任务约为一次提交大小，提交信息遵循 [GIT-2](../dev/git.md#git-2)，新文件按 [LIC-1](../dev/licensing.md#lic-1)、[LIC-2](../dev/licensing.md#lic-2) 添加 SPDX 头。
 每个引入新规约包的任务同步更新 `map.md`。
 
-1. **脚手架与架构决策**
+1. **脚手架与架构决策** ✅
    - 撰写 DR-001：固定技术栈、目录结构、数据模型、部署方式，并明确认证方式与管理员授权边界。
    - 管理员授权边界须自洽（Postgres RLS 无法读取 Vercel 环境变量），二选一：(a) DB 可见的管理员声明（JWT `app_metadata.role` 或 `profiles.is_admin`）由 RLS 强制；(b) 仅服务端 service-role 写入、RLS 拒绝一切客户端写入，管理员身份在服务端路由用环境变量邮箱清单校验。
    - 初始化 Next.js（App Router、TypeScript）+ Tailwind + Shadcn UI，含基础布局、首页占位、`.gitignore`、README。
