@@ -85,3 +85,11 @@ meta.md     规约的规约
 | user | [video-watch.md](user/video-watch.md) | 登录门槛、返回跳转、视频播放 |
 | dev | [video-watch.md](dev/video-watch.md) | 服务端门槛、私有视频签名、安全返回 |
 | test | [video-watch.md](test/video-watch.md) | 视频访问集成测试（storage-privacy）；安全返回见实现单元测试 |
+
+### ADMIN
+
+| 分组 | 文件 | 摘要 |
+| --- | --- | --- |
+| user | [course-admin.md](user/course-admin.md) | 管理员建课/发布、非管理员被拒 |
+| dev | [course-admin.md](dev/course-admin.md) | 允许清单、service-role 写、signed upload URL |
+| test | [course-admin.md](test/course-admin.md) | 写授权集成测试（data-model）；允许清单见实现单元测试 |

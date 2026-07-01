@@ -21,11 +21,11 @@
 - [x] 规约包 `auth`（user/dev/test）：邮箱 + 密码的注册、登录、登出、会话保持。
 - [x] 规约包 `course-catalog`（user/dev/test）：已发布课程的列表与详情。
 - [x] 规约包 `video-watch`（user/dev/test）：登录后观看视频、未登录跳转登录。
-- [ ] 规约包 `course-admin`（user/dev/test）：管理员上传视频并创建/发布课程，非管理员被拒。
+- [x] 规约包 `course-admin`（user/dev/test）：管理员上传视频并创建/发布课程，非管理员被拒。
 - [ ] 可运行的 Next.js 应用：注册 → 登录 → 浏览列表 → 观看的完整闭环。
 - [x] Supabase 迁移脚本与 `.env.example` 环境变量说明。
 - [ ] Vercel 部署配置与端到端冒烟核对记录。
-- [ ] `map.md` 收录以上 DR 与规约包。
+- [x] `map.md` 收录以上 DR 与规约包。
 
 ## 任务
 
@@ -57,7 +57,7 @@
    - 观看页渲染播放器；未登录访问重定向至登录页，登录后可正常播放。
    - 撰写 `video-watch`（user/dev/test）并更新 `map.md`。
 
-6. **管理员课程管理**
+6. **管理员课程管理** ✅
    - 管理员专属页面：上传视频至 `videos` 桶并创建/发布课程；非管理员访问被拒。
    - 撰写 `course-admin`（user/dev/test）并更新 `map.md`。
 

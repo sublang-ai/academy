@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "@/app/auth/actions";
+import { isAllowedAdmin } from "@/lib/admin-allowlist";
 import { Button } from "@/components/ui/button";
 
 export async function SiteHeader() {
@@ -11,6 +12,7 @@ export async function SiteHeader() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
+  const isAdmin = isAllowedAdmin(user?.email, process.env.ADMIN_EMAILS);
 
   return (
     <header className="border-b">
@@ -24,6 +26,11 @@ export async function SiteHeader() {
           </Button>
           {user ? (
             <>
+              {isAdmin ? (
+                <Button asChild variant="ghost" size="sm">
+                  <Link href="/admin">管理</Link>
+                </Button>
+              ) : null}
               <span className="hidden text-muted-foreground sm:inline">
                 {user.email}
               </span>
