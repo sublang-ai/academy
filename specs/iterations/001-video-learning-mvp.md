@@ -20,7 +20,7 @@
 - [x] 规约包 `data-model`（dev/test）：`courses` 表、`videos` 存储桶与 RLS 策略。
 - [x] 规约包 `auth`（user/dev/test）：邮箱 + 密码的注册、登录、登出、会话保持。
 - [x] 规约包 `course-catalog`（user/dev/test）：已发布课程的列表与详情。
-- [ ] 规约包 `video-watch`（user/dev/test）：登录后观看视频、未登录跳转登录。
+- [x] 规约包 `video-watch`（user/dev/test）：登录后观看视频、未登录跳转登录。
 - [ ] 规约包 `course-admin`（user/dev/test）：管理员上传视频并创建/发布课程，非管理员被拒。
 - [ ] 可运行的 Next.js 应用：注册 → 登录 → 浏览列表 → 观看的完整闭环。
 - [x] Supabase 迁移脚本与 `.env.example` 环境变量说明。
@@ -53,7 +53,7 @@
    - 已发布课程的列表页与详情页，数据来自 `courses`。
    - 撰写 `course-catalog`（user/dev/test）并更新 `map.md`。
 
-5. **登录门槛下的视频观看**
+5. **登录门槛下的视频观看** ✅
    - 观看页渲染播放器；未登录访问重定向至登录页，登录后可正常播放。
    - 撰写 `video-watch`（user/dev/test）并更新 `map.md`。
 

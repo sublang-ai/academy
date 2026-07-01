@@ -5,6 +5,7 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { safeInternalPath } from "@/lib/safe-redirect";
 import { authenticate } from "./authenticate";
 
 type AuthState = { error: string } | null;
@@ -17,7 +18,7 @@ export async function signIn(
   const error = await authenticate(supabase, "signin", formData);
   if (error) return { error };
 
-  redirect("/");
+  redirect(safeInternalPath(formData.get("next"), "/courses"));
 }
 
 export async function signUp(
@@ -29,7 +30,7 @@ export async function signUp(
   const error = await authenticate(supabase, "signup", formData);
   if (error) return { error };
 
-  redirect("/");
+  redirect(safeInternalPath(formData.get("next"), "/courses"));
 }
 
 export async function signOut(): Promise<void> {

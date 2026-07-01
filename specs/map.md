@@ -77,3 +77,11 @@ meta.md     规约的规约
 | user | [course-catalog.md](user/course-catalog.md) | 浏览已发布课程、详情、进入观看 |
 | dev | [course-catalog.md](dev/course-catalog.md) | 服务端读取已发布 courses、详情 notFound |
 | test | [course-catalog.md](test/course-catalog.md) | 目录数据契约集成测试 |
+
+### WATCH
+
+| 分组 | 文件 | 摘要 |
+| --- | --- | --- |
+| user | [video-watch.md](user/video-watch.md) | 登录门槛、返回跳转、视频播放 |
+| dev | [video-watch.md](dev/video-watch.md) | 服务端门槛、私有视频签名、安全返回 |
+| test | [video-watch.md](test/video-watch.md) | 安全返回单元测试；视频访问见 storage-privacy |
