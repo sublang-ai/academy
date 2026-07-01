@@ -69,3 +69,11 @@ meta.md     规约的规约
 | user | [auth.md](user/auth.md) | 邮箱注册、登录、登出、会话 |
 | dev | [auth.md](dev/auth.md) | Supabase Auth 邮箱+密码、server action、会话 |
 | test | [auth.md](test/auth.md) | 注册/登录/登出集成测试 |
+
+### CATALOG
+
+| 分组 | 文件 | 摘要 |
+| --- | --- | --- |
+| user | [course-catalog.md](user/course-catalog.md) | 浏览已发布课程、详情、进入观看 |
+| dev | [course-catalog.md](dev/course-catalog.md) | 服务端读取已发布 courses、详情 notFound |
+| test | [course-catalog.md](test/course-catalog.md) | 目录数据契约集成测试 |

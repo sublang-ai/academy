@@ -19,7 +19,7 @@
 - [x] DR-001：MVP 架构与技术栈决策（含认证方式、管理员授权边界、数据模型、存储与 RLS 策略、部署方式）。
 - [x] 规约包 `data-model`（dev/test）：`courses` 表、`videos` 存储桶与 RLS 策略。
 - [x] 规约包 `auth`（user/dev/test）：邮箱 + 密码的注册、登录、登出、会话保持。
-- [ ] 规约包 `course-catalog`（user/dev/test）：已发布课程的列表与详情。
+- [x] 规约包 `course-catalog`（user/dev/test）：已发布课程的列表与详情。
 - [ ] 规约包 `video-watch`（user/dev/test）：登录后观看视频、未登录跳转登录。
 - [ ] 规约包 `course-admin`（user/dev/test）：管理员上传视频并创建/发布课程，非管理员被拒。
 - [ ] 可运行的 Next.js 应用：注册 → 登录 → 浏览列表 → 观看的完整闭环。
@@ -49,7 +49,7 @@
    - 实现注册、登录、登出与会话保持。
    - 撰写 `auth`（user/dev/test）并更新 `map.md`。
 
-4. **课程列表与详情**
+4. **课程列表与详情** ✅
    - 已发布课程的列表页与详情页，数据来自 `courses`。
    - 撰写 `course-catalog`（user/dev/test）并更新 `map.md`。
 
