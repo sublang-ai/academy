@@ -14,7 +14,7 @@ This spec defines SPDX header requirements for files included in the project.
 The following files are out of scope:
 
 - No comment syntax: e.g., JSON, binaries
-- Config: e.g., `.gitignore`, `.editorconfig`, `**/settings.json`, `AGENTS.md`, `.github/workflows/ci.yml`, lock files
+- Config: e.g., `.gitignore`, `.editorconfig`, `**/settings.json`, `AGENTS.md`, `CLAUDE.md`, `.github/workflows/ci.yml`, lock files
 - Generated/vendor: e.g., `dist/`, `node_modules/`, vendor directories
 - License/legal documents
 
