@@ -5,6 +5,7 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { authenticate } from "./authenticate";
 
 type AuthState = { error: string } | null;
 
@@ -12,12 +13,9 @@ export async function signIn(
   _prev: AuthState,
   formData: FormData,
 ): Promise<AuthState> {
-  const email = String(formData.get("email") ?? "");
-  const password = String(formData.get("password") ?? "");
-
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) return { error: error.message };
+  const error = await authenticate(supabase, "signin", formData);
+  if (error) return { error };
 
   redirect("/");
 }
@@ -26,14 +24,11 @@ export async function signUp(
   _prev: AuthState,
   formData: FormData,
 ): Promise<AuthState> {
-  const email = String(formData.get("email") ?? "");
-  const password = String(formData.get("password") ?? "");
-
   const supabase = await createClient();
-  const { error } = await supabase.auth.signUp({ email, password });
-  if (error) return { error: error.message };
-
   // With email confirmation disabled (DR-001), sign-up yields a live session.
+  const error = await authenticate(supabase, "signup", formData);
+  if (error) return { error };
+
   redirect("/");
 }
 
