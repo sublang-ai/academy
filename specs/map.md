@@ -54,3 +54,10 @@ meta.md     规约的规约
 | --- | --- | --- |
 | dev | [licensing.md](dev/licensing.md) | SPDX 头要求和文件范围规则 |
 | test | [licensing.md](test/licensing.md) | 版权和许可证头存在性检查 |
+
+### DATA
+
+| 分组 | 文件 | 摘要 |
+| --- | --- | --- |
+| dev | [data-model.md](dev/data-model.md) | courses 表、RLS、videos 私有桶 |
+| test | [data-model.md](test/data-model.md) | courses RLS 读写与桶私有性集成测试 |

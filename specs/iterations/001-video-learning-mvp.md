@@ -17,13 +17,13 @@
 ## 交付项
 
 - [x] DR-001：MVP 架构与技术栈决策（含认证方式、管理员授权边界、数据模型、存储与 RLS 策略、部署方式）。
-- [ ] 规约包 `data-model`（dev/test）：`courses` 表、`videos` 存储桶与 RLS 策略。
+- [x] 规约包 `data-model`（dev/test）：`courses` 表、`videos` 存储桶与 RLS 策略。
 - [ ] 规约包 `auth`（user/dev/test）：邮箱 + 密码的注册、登录、登出、会话保持。
 - [ ] 规约包 `course-catalog`（user/dev/test）：已发布课程的列表与详情。
 - [ ] 规约包 `video-watch`（user/dev/test）：登录后观看视频、未登录跳转登录。
 - [ ] 规约包 `course-admin`（user/dev/test）：管理员上传视频并创建/发布课程，非管理员被拒。
 - [ ] 可运行的 Next.js 应用：注册 → 登录 → 浏览列表 → 观看的完整闭环。
-- [ ] Supabase 迁移脚本与 `.env.example` 环境变量说明。
+- [x] Supabase 迁移脚本与 `.env.example` 环境变量说明。
 - [ ] Vercel 部署配置与端到端冒烟核对记录。
 - [ ] `map.md` 收录以上 DR 与规约包。
 
@@ -38,7 +38,7 @@
    - 初始化 Next.js（App Router、TypeScript）+ Tailwind + Shadcn UI，含基础布局、首页占位、`.gitignore`、README。
    - 更新 `map.md` 收录 DR-001。
 
-2. **Supabase 基础与数据模型**
+2. **Supabase 基础与数据模型** ✅
    - 添加 Supabase 浏览器/服务端客户端与会话刷新中间件；提供 `.env.example`。
    - 迁移：`courses` 表（标题、简介、视频路径、发布状态、时间戳）与 `videos` 私有存储桶。
    - RLS 与访问控制：匿名/登录用户仅可读“已发布”课程元数据；`videos` 桶为私有，视频仅通过发放给已登录用户的短时签名 URL（或鉴权代理路由）播放，匿名不可直接获取对象；写操作按 Task 1 选定的管理员边界授权。
