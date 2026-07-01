@@ -84,4 +84,4 @@ meta.md     规约的规约
 | --- | --- | --- |
 | user | [video-watch.md](user/video-watch.md) | 登录门槛、返回跳转、视频播放 |
 | dev | [video-watch.md](dev/video-watch.md) | 服务端门槛、私有视频签名、安全返回 |
-| test | [video-watch.md](test/video-watch.md) | 安全返回单元测试；视频访问见 storage-privacy |
+| test | [video-watch.md](test/video-watch.md) | 视频访问集成测试（storage-privacy）；安全返回见实现单元测试 |

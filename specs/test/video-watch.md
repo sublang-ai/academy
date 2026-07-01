@@ -5,13 +5,13 @@
 
 ## 意图
 
-针对 [WATCH 用户项](../user/video-watch.md) 与 [开发项](../dev/video-watch.md) 的测试。
-登录门槛重定向、播放器渲染与 notFound（WATCH-1/2/3/4/5）须经浏览器驱动的端到端冒烟验证。
-私有视频访问（WATCH-6：匿名不可直接取对象、signed URL 可播放）由 [`tests/storage-privacy.test.mjs`](../../tests/storage-privacy.test.mjs)（DATA-4/DATA-7）覆盖。
+针对 [WATCH 用户项](../user/video-watch.md) 与 [开发项](../dev/video-watch.md) 的集成/系统测试。
+登录门槛重定向、播放器/无视频渲染、notFound 与登录返回（WATCH-1..5）须经浏览器驱动的端到端冒烟验证。
+安全返回的开放重定向防护（WATCH-7）由实现级单元测试 [`tests/safe-redirect.test.mjs`](../../tests/safe-redirect.test.mjs) 覆盖；按 [META-21](../meta.md#meta-21)，单元测试属实现，不列为 test 条目。
 
-## 安全返回
+## 视频访问
 
-### WATCH-8
-Verifies: [WATCH-7](../dev/video-watch.md#watch-7)
+### WATCH-9
+Verifies: [WATCH-6](../dev/video-watch.md#watch-6)
 
-当返回目标 `next` 为站内相对路径时应被接受；当其为绝对 URL、协议相对 URL（`//` 或 `/\`）或非字符串时应回退至默认站内路径。
+给定课程视频位于私有 `videos` 桶，当匿名客户端直接下载对象时应被拒绝，而经服务端签发的 signed URL 应可播放；由 [`tests/storage-privacy.test.mjs`](../../tests/storage-privacy.test.mjs)（DATA-4/DATA-7）覆盖。
