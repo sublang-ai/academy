@@ -43,7 +43,8 @@ public/             静态资源
 
 ### 授权边界（管理员写入）
 
-采用 IR-001 任务 1 的方案 (b)，因为 Postgres RLS 无法读取 Vercel 环境变量，且 MVP 只需单一管理员概念。
+采用「服务端写入」边界：所有写操作仅在服务端以 Supabase service-role 执行，RLS/桶策略拒绝一切客户端写入，管理员身份由服务端 `ADMIN_EMAILS` 判定。
+理由：Postgres RLS 无法读取 Vercel 环境变量，无法据此在库内强制「管理员写」；且 MVP 只需单一管理员概念。
 
 - 所有写入（建课、发布、上传视频）仅在服务端执行，使用 Supabase service-role 密钥。
 - `courses` 与 `videos` 对客户端（anon/authenticated 密钥）只读或不可读，RLS/桶策略拒绝一切客户端写入。
@@ -70,5 +71,5 @@ public/             静态资源
 
 - 强制边界单一且自洽：读经 RLS、写经服务端 service-role，「登录才可看」由私有桶 + 服务端签名保证。
 - service-role 密钥一旦泄露即失去全部保护，须严格限定在服务端。
-- 单一 `ADMIN_EMAILS` 清单不支持细粒度角色；MVP 可接受，后续可迁移到 DB 可见的管理员声明（方案 a）。
+- 单一 `ADMIN_EMAILS` 清单不支持细粒度角色；MVP 可接受，后续可迁移到 DB 可见的管理员声明（如 JWT `app_metadata.role` 或 `profiles.is_admin`）。
 - signed URL 在有效期内可被转发；对 MVP 属可接受的权衡，可用短 TTL 收敛。
