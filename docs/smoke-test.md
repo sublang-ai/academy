@@ -56,3 +56,36 @@
 | 日期 | 部署 URL | 结果 | 备注 |
 | --- | --- | --- | --- |
 | _待执行_ |  | _待执行_ |  |
+
+## 本地渲染冒烟（开发期，mock 后端）
+
+无需真实 Supabase，验证应用可启动并对主要路由完成服务端渲染（`next build` 对全动态路由不覆盖此项）；仅覆盖未登录/空数据路径，不含真实登录态闭环。以「对所有请求快速返回 401 的 mock」驱动未登录路径：
+
+```bash
+# 1) mock Supabase（对所有请求快速返回 401）
+node -e 'require("http").createServer((q,s)=>{s.writeHead(401,{"content-type":"application/json"});s.end("{}")}).listen(54321)' &
+# 2) 以 mock URL 构建（NEXT_PUBLIC_* 于构建时内联）并启动
+NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 NEXT_PUBLIC_SUPABASE_ANON_KEY=dummy npm run build
+NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 NEXT_PUBLIC_SUPABASE_ANON_KEY=dummy \
+  SUPABASE_SERVICE_ROLE_KEY=dummy ADMIN_EMAILS=admin@example.com npm run start &
+# 3) 就绪后逐一请求，核对状态码
+for p in / /courses /login /register \
+  /courses/00000000-0000-0000-0000-000000000000 \
+  /courses/00000000-0000-0000-0000-000000000000/watch /admin; do
+  printf '%s  %s\n' "$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:3000$p")" "$p"
+done
+# 完成后停止上述后台进程。
+```
+
+预期结果（一次实际运行已通过）：
+
+| 路由 | 期望状态 |
+| --- | --- |
+| `/` | 200（渲染「视频学堂」） |
+| `/courses` | 200（渲染「暂无已发布课程」） |
+| `/login`、`/register` | 200 |
+| `/courses/<uuid>` | 404（未找到） |
+| `/courses/<uuid>/watch` | 307 → `/login`（登录门槛） |
+| `/admin` | 307 → `/login`（登录门槛） |
+
+> 注：该构建注入了 mock URL，正式使用请以真实环境变量重新构建。
