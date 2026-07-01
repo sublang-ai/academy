@@ -4,7 +4,7 @@
 // Integration tests for the courses RLS invariants (DATA-2, DATA-3).
 // Runs the real migration file against in-process Postgres (PGlite), so no
 // Docker/Supabase stack is required. Storage-bucket privacy (DATA-4/DATA-7)
-// needs the real Supabase stack and is not covered here.
+// needs the real Supabase stack; see storage-privacy.test.mjs.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -81,6 +81,16 @@ for (const role of ["anon", "authenticated"]) {
         "update public.courses set title = 'y' returning id;",
       );
       // No UPDATE policy → zero rows are visible to update (no error).
+      assert.equal(res.rows.length, 0);
+    });
+    await db.close();
+  });
+
+  test(`${role} cannot delete courses (DATA-3)`, async () => {
+    const db = await freshDb();
+    await asRole(db, role, async () => {
+      const res = await db.query("delete from public.courses returning id;");
+      // No DELETE policy → zero rows are visible to delete (no error).
       assert.equal(res.rows.length, 0);
     });
     await db.close();
